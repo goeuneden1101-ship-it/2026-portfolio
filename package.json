@@ -1,0 +1,30 @@
+{
+  "name": "2026-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "deploy-folder": "bash scripts/make-deploy-folder.sh"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "pretendard": "^1.3.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.1",
+    "@storybook/nextjs-vite": "^11.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "storybook": "^11.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

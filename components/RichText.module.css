@@ -1,0 +1,4 @@
+.list { list-style: disc; }
+.list li { margin-inline-start: 24px; }
+/* Figma separates paragraphs with one empty line of body text */
+.paragraphs { display: flex; flex-direction: column; gap: 1lh; }

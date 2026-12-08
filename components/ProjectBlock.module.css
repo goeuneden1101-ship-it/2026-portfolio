@@ -1,0 +1,59 @@
+.heading { font: var(--type-heading-sm); letter-spacing: var(--tracking-heading); }
+.subheading { font: var(--type-heading-xsm); letter-spacing: var(--tracking-heading); }
+.content { display: flex; flex-direction: column; gap: var(--space-20); min-width: 0; }
+
+.row { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--space-20); align-items: start; }
+.impact { list-style: none; display: grid; grid-template-columns: repeat(2, 300px); gap: var(--space-20); }
+.impact li { display: flex; flex-direction: column; gap: 4px; }
+.value { font: var(--type-title-sm); letter-spacing: var(--tracking-heading); }
+.label { color: var(--color-text-tertiary); }
+
+.feedback { display: grid; grid-template-columns: minmax(0, 427px) minmax(0, 480px); justify-content: space-between; gap: var(--space-40); padding-block: var(--space-80); }
+.bubbles { list-style: none; display: flex; flex-direction: column; gap: var(--space-20); }
+.bubbles > li { min-height: 138px; }
+
+.horizontal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-40); align-items: start; }
+.vertical { display: flex; flex-direction: column; gap: var(--space-40); }
+
+.chapter {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-20);
+  max-width: 654px; margin-inline: auto; text-align: center;
+}
+.chapterTitle { font: var(--type-heading-lg); letter-spacing: var(--tracking-heading); }
+.number { font: var(--type-number); font-stretch: 112.5%; letter-spacing: var(--tracking-heading); }
+
+@media (max-width: 900px) {
+  .row, .feedback, .horizontal { grid-template-columns: minmax(0, 1fr); }
+  .horizontal, .vertical { gap: 24px; }
+  .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feedback { padding-block: var(--space-40); }
+}
+@media (max-width: 600px) {
+  .bubbles > li { min-height: 0; }
+}
+
+.stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; padding-top: var(--space-40); }
+.stage p { color: var(--color-text-tertiary); }
+.stage h2 { font: var(--type-heading-xlg); letter-spacing: var(--tracking-heading); }
+
+.cards { display: flex; flex-direction: column; align-items: center; gap: var(--space-40); padding: var(--space-40); border: 1px solid var(--black-15); }
+.cards ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-40); width: 100%; }
+.cards li { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
+.cards li p:last-child { color: var(--color-text-secondary); }
+.mark { font-size: 40px; line-height: 1.2; margin-bottom: var(--space-12); }
+.step { font: var(--type-number); font-stretch: 112.5%; margin-bottom: var(--space-12); }
+.figure { font: var(--type-title-lg); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-12); }
+.cardTitle { font: var(--type-heading-xsm); letter-spacing: var(--tracking-heading); }
+
+.gallery { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--space-40); align-items: start; }
+.gallery .content { position: sticky; top: var(--space-40); }
+.images { display: grid; gap: var(--space-20); }
+.full { grid-column: 1 / -1; }
+/* Full browser width; the gap scales with it, as in Figma (34.5px at 1728px) */
+.bleed { width: 100vw; margin-inline: calc(50% - 50vw); gap: 2vw; }
+
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .gallery .content { position: static; }
+  .cards ul { grid-template-columns: minmax(0, 1fr); gap: var(--space-20); }
+}

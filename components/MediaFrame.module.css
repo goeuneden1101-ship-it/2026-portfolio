@@ -1,0 +1,8 @@
+.frame { position: relative; overflow: hidden; width: 100%; }
+.box { position: absolute; }
+.video { display: block; width: 100%; height: 100%; object-fit: fill; }
+.hero { aspect-ratio: 1000 / 600; }
+.wide { aspect-ratio: 1000 / 480; }
+.square { aspect-ratio: 1; }
+.card { aspect-ratio: 455.5 / 413; }
+.fullBleed { width: 100vw; margin-inline: calc(50% - 50vw); aspect-ratio: auto; height: clamp(220px, 34.72vw, 600px); }

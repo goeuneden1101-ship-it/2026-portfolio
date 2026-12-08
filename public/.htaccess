@@ -1,0 +1,5 @@
+# For Apache web hosts (e.g. 닷홈, 카페24, 가비아 웹호스팅)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType video/mp4 .mp4
+AddType image/webp .webp
