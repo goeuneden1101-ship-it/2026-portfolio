@@ -34,13 +34,14 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
       <section className={styles.gallery}>
-        <div className={styles.large}>
-          <Parallax><MediaFrame id="homeReportCenter" lang={lang} shape="fill" priority /></Parallax>
-        </div>
+        {/* The bordered tile itself moves, so the image is never cropped */}
+        <Parallax className={styles.large}>
+          <MediaFrame id="homeReportCenter" lang={lang} shape="fill" priority />
+        </Parallax>
         {galleryTiles.map((id) => (
-          <div key={id} className={styles.tile}>
-            <Parallax><MediaFrame id={id} lang={lang} shape="fill" /></Parallax>
-          </div>
+          <Parallax key={id} className={styles.tile}>
+            <MediaFrame id={id} lang={lang} shape="fill" />
+          </Parallax>
         ))}
       </section>
       <section id="work" className={styles.cards}>
