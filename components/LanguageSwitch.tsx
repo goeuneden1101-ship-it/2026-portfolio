@@ -9,7 +9,8 @@ export function LanguageSwitch({ lang, label }: { lang: Lang; label: string }) {
   const rest = usePathname().split("/").slice(2).join("/");
   return (
     <div className={styles.languages} role="group" aria-label={label}>
-      {languages.map((code) => (
+      {/* Figma order: KO, then EN */}
+      {[...languages].reverse().map((code) => (
         <Link
           key={code}
           href={rest ? `/${code}/${rest}` : `/${code}`}

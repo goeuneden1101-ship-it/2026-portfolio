@@ -4,10 +4,16 @@ import type { ReactNode } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../tokens.css";
 import "../globals.css";
-import { dmSans, instrumentSerif, sourGummy } from "../fonts";
+import { fontVariables } from "../fonts";
 import { Header } from "@/components/Header";
 import { dictionaries } from "@/content";
 import { isLang, languages } from "@/content/types";
+
+/**
+ * Light by default. A theme picked with the time switch lasts for the visit (this tab),
+ * so it carries over to the project pages without a flash of the light theme.
+ */
+const themeScript = `try{if(sessionStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
 
@@ -25,7 +31,11 @@ export default async function RootLayout({ children, params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} className={`${dmSans.variable} ${instrumentSerif.variable} ${sourGummy.variable}`}>
+    // The theme script sets data-theme before React hydrates
+    <html lang={lang} className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Header lang={lang} nav={dictionaries[lang].nav} />
         {children}

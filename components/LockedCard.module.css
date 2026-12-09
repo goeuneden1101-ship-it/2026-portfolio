@@ -1,0 +1,59 @@
+.card { cursor: pointer; }
+
+/* Figma: white panel, 8px radius, 20px × 40px padding, centred over a 10% black backdrop */
+.dialog {
+  margin: auto; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; overflow: visible;
+  opacity: 0; transform: translateY(8px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dialog[open] { opacity: 1; transform: none; }
+.dialog::backdrop { background: rgb(0 0 0 / 0.1); opacity: 0; transition: opacity 0.25s ease; }
+.dialog[open]::backdrop { opacity: 1; }
+/* First frame after opening starts from the hidden state, so the panel fades in */
+@starting-style {
+  .dialog[open] { opacity: 0; transform: translateY(8px) scale(0.96); }
+  .dialog[open]::backdrop { opacity: 0; }
+}
+.dialog[data-closing] { opacity: 0; transform: translateY(8px) scale(0.96); transition-duration: 0.2s; }
+.dialog[data-closing]::backdrop { opacity: 0; transition-duration: 0.2s; }
+
+.panel {
+  display: flex; align-items: center; gap: 10px; padding: var(--space-20) var(--space-40);
+  border-radius: 8px; background: var(--color-bg);
+}
+.field {
+  width: 274px; padding: var(--space-8) var(--space-12); border: 1px solid var(--color-surface); border-radius: 100px;
+  background: var(--color-bg); color: var(--color-text-primary); text-align: center;
+  font: var(--type-body-lg); letter-spacing: var(--tracking-body); caret-color: var(--color-text-primary);
+  transition: border-color 0.2s;
+}
+.field::placeholder { color: var(--color-text-tertiary); }
+.field:focus { outline: none; border-color: var(--color-border-subtle); }
+.submit {
+  flex: none; display: flex; padding: 0; border: 0; border-radius: 100px; background: none;
+  cursor: pointer; transition: transform 0.2s;
+}
+.submit:hover { transform: translateX(2px); }
+.submit:active { transform: scale(0.94); }
+.close {
+  flex: none; display: flex; padding: 0; border: 0; border-radius: 100px; background: none;
+  color: var(--color-text-primary); cursor: pointer; transition: background-color 0.2s;
+}
+.close:hover { background: var(--color-surface); }
+.status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Wrong password: a short shake and a red-tinted outline */
+.wrong { border-color: #e5484d; animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog, .dialog[data-closing] { transform: none; }
+  .wrong { animation: none; }
+}
+@media (max-width: 500px) {
+  .panel { padding: var(--space-20); }
+  .field { width: min(274px, 100vw - 180px); }
+}

@@ -30,6 +30,6 @@ export const Horizontal: Story = show("horizontal");
 export const Vertical: Story = show("vertical");
 export const Chapter: Story = show("chapter");
 export const Stage: Story = show("stage");
-export const Screens: Story = show("screens");
+export const Solution: Story = show("solution");
 export const Cards: Story = show("cards");
 export const Gallery: Story = show("gallery");

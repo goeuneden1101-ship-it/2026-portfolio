@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Props = { src: string; poster: string; label: string; className?: string };
+type Props = { src: string; poster: string; label: string; className?: string; fit?: "cover" | "contain" | "fill" };
 
 /** Plays silently on a loop. Visitors who prefer reduced motion get the poster and controls instead. */
-export function LoopingVideo({ src, poster, label, className }: Props) {
+export function LoopingVideo({ src, poster, label, className, fit }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [controls, setControls] = useState(false);
 
@@ -25,7 +25,7 @@ export function LoopingVideo({ src, poster, label, className }: Props) {
 
   return (
     <video
-      ref={ref} className={className} src={src} poster={poster} aria-label={label}
+      ref={ref} className={className} src={src} poster={poster} aria-label={label} style={fit ? { objectFit: fit } : undefined}
       controls={controls} muted loop playsInline preload="metadata"
     />
   );

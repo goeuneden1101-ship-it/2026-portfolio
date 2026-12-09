@@ -22,6 +22,12 @@ export type Bubble = {
   avatar?: string;
 };
 
+/**
+ * Phone screens side by side in a coloured frame, each 262.5 × 565.5 as in Figma.
+ * labels: one caption per screen, such as "Before" and "After"
+ */
+export type ScreenFrame = { media: MediaId[]; labels?: string[]; background?: string };
+
 /** mark: an emoji, a step number or a figure */
 export type CardItem = { mark: string; title: string; body: string };
 
@@ -31,15 +37,15 @@ export type Block =
   | { type: "feedback"; title: string; body: Copy; bubbles: Bubble[] }
   /** Centred chapter opener with a number, as in the project 01 story */
   | { type: "chapter"; number: string; title: string; body: Copy }
-  /** Centred label and title that open a stage of the process */
-  | { type: "stage"; label: string; title: string }
-  /** Screens side by side at equal height. With beforeLabel, a button swaps in each screen's before image */
-  | { type: "screens"; media: MediaId[]; beforeLabel?: { show: string; showing: string } }
+  /** Centred number and title that open a stage of the process ("1 Solutions") */
+  | { type: "stage"; number: string; title: string }
+  /** A heading and text, then one or more frames of phone screens */
+  | { type: "solution"; title: string; body: Copy; frames: ScreenFrame[] }
   | { type: "cards"; title?: string; items: CardItem[]; variant?: "emoji" | "step" | "figure" }
   /** Text on the left and images on the right; without text, the images span the full width */
   | {
       type: "gallery"; title?: string; body?: Copy; media: MediaId[]; columns?: 1 | 3;
-      /** Without text only: spans the full browser width on this background */
+      /** Without text only: spans the full browser width on this background, 120px below the section above */
       fullBleed?: boolean; background?: string;
     }
   | { type: "heading"; title: string }
@@ -62,10 +68,12 @@ export type Project = {
 };
 
 export type Card = {
-  /** null = not linked yet */
+  /** null = not linked (locked or not open yet) */
   slug: Slug | null;
-  /** Not open yet: the card links nowhere and shows this label over its image on hover */
-  upcoming?: string;
+  /** Pill shown over the top-left of the image on hover, and always on touch screens */
+  badge?: string;
+  /** Password protected: clicking asks for the password (siteLinks.password), then opens this project */
+  locked?: Slug;
   company: string;
   title: string;
   summary: string;
@@ -80,6 +88,10 @@ export type Dictionary = {
   home: {
     hero: { before: string; accent: string; after: string; line2: string };
     intro: string;
+    /** Accessible name of the Seoul / London clock switch */
+    timeLabel: string;
+    /** The password popup of locked cards */
+    password: { label: string; placeholder: string; submit: string; close: string; wrong: string };
     cards: Card[];
   };
   projects: Record<Slug, Project>;

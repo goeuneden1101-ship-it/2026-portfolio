@@ -2,7 +2,7 @@
 * { margin: 0; }
 html { overflow-x: clip; scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--black-0);
+  background: var(--color-bg);
   color: var(--color-text-primary);
   font: var(--type-body-lg);
   letter-spacing: var(--tracking-body);

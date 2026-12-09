@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { Card, Lang } from "@/content/types";
+import { dictionaries } from "@/content";
+import { CursorPill } from "./CursorPill";
+import { LockedCard } from "./LockedCard";
 import { MediaFrame } from "./MediaFrame";
+import { Parallax } from "./Parallax";
 import styles from "./ProjectCard.module.css";
 
 export function ProjectCard({ card, lang, priority }: { card: Card; lang: Lang; priority?: boolean }) {
@@ -23,14 +27,26 @@ export function ProjectCard({ card, lang, priority }: { card: Card; lang: Lang; 
         </dl>
       </div>
       <div className={styles.media}>
-        <MediaFrame id={card.media} lang={lang} shape="card" priority={priority} />
-        {card.upcoming && <p className={styles.badge}>{card.upcoming}</p>}
+        <Parallax>
+          <MediaFrame id={card.media} lang={lang} shape="card" priority={priority} />
+        </Parallax>
+        {/* Touch screens: a fixed label on the image */}
+        {card.badge && <p className={styles.badge}>{card.badge}</p>}
       </div>
+      {/* Mouse: the same label follows the pointer over the card */}
+      {card.badge && <CursorPill label={card.badge} />}
     </>
   );
-  return card.slug && !card.upcoming ? (
-    <Link href={`/${lang}/work/${card.slug}`} className={`${styles.card} ${styles.linked}`}>{body}</Link>
+  if (card.locked) {
+    return (
+      <LockedCard slug={card.locked} lang={lang} copy={dictionaries[lang].home.password} title={card.title} className={styles.card}>
+        {body}
+      </LockedCard>
+    );
+  }
+  return card.slug ? (
+    <Link href={`/${lang}/work/${card.slug}`} className={styles.card}>{body}</Link>
   ) : (
-    <article className={`${styles.card} ${card.upcoming ? styles.upcoming : ""}`}>{body}</article>
+    <article className={styles.card}>{body}</article>
   );
 }

@@ -1,0 +1,7 @@
+.clip { position: relative; overflow: hidden; height: 100%; }
+/* The script sets the transform (movement and a small zoom); nothing moves until the mouse does */
+.layer { height: 100%; will-change: transform; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .layer { will-change: auto; }
+}

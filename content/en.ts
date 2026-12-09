@@ -12,7 +12,6 @@ const sampleQuote = "As a employee, I want to save time and money looking for av
 const interviewIntro =
   "I interviewed [N] admins / CS team members about how they handled reports. Three things stood out:";
 /** Project 03 "screens" toggle, as on the original page */
-const beforeLabel = { show: "View Before", showing: "Before" };
 const scope = { label: "Scope", value: "Strategy,\nUI/UX Design,\nResearch" };
 
 // Memoji avatars for the project 01 chat bubbles, cropped as in Figma
@@ -44,39 +43,41 @@ export const en: Dictionary = {
   siteTitle: "Goeun — Product Designer",
   siteDescription: "Product Designer for AI-powered apps and the internal tools behind them",
   nav: {
-    label: "Main", work: "Work", about: "About", cv: "Download CV", contact: "Contact", language: "Language",
+    label: "Main", work: "Work", about: "About", cv: "CV", contact: "Email", language: "Language",
   },
   home: {
     hero: {
-      before: "Product Designer for ", accent: "AI-powered", after: " apps",
+      before: "A Product Designer for ", accent: "AI-powered", after: " apps",
       line2: "and the internal tools behind them",
     },
     intro:
-      "3 years designing AI voice app and admin tools, and recently visual web design\nat agency LMC in London",
+      "3 years designing AI voice app and admin tools, and recently visual web design at agency LMC in London",
+    password: { label: "Password", placeholder: "Type password..", submit: "Open", close: "Close", wrong: "Wrong password. Try again." },
+    timeLabel: "Seoul and London time: pick one to switch to light or dark mode for its time of day",
     cards: [
       {
-        slug: "admin-dashboard", company: "Hilokal", title: "A safer community, with a fair way back",
+        slug: "admin-dashboard", badge: "❤️ See More", company: "Hilokal", title: "A safer community, with a fair way back",
         summary:
           "Redesigned how admins handle user reports — evidence in one view, graduated actions from warnings to IP bans, and in-app appeals — so decisions got faster and wrongly blocked users had a way back.",
         meta: cardMeta("Lead Product Designer", "Strategy, UI/UX Design, Research", "Internal tool · Web", "Edu-tech"),
         media: "homeAdmin",
       },
       {
-        slug: "bean-system", upcoming: "🔒 Upcoming", company: "Hilokal", title: "From lessons to payouts, in one place",
+        slug: null, locked: "bean-system", badge: "🔒 Need Password", company: "Hilokal", title: "From lessons to payouts, in one place",
         summary:
           "Designed the tutor dashboard that connects lessons, earnings, balance and withdrawals, so tutors could see exactly what they'd earned and how to get paid.",
         meta: cardMeta("Lead Product Designer", "Research, Strategy, UI/UX Design", "Tutor dashboard · Web", "Edu-tech"),
         media: "homeBean",
       },
       {
-        slug: "ai-onboarding", company: "Hilokal", title: "Getting nervous beginners into their first AI-voice room",
+        slug: "ai-onboarding", badge: "❤️ See More", company: "Hilokal", title: "Getting nervous beginners into their first AI-voice room",
         summary:
           "Redesigned onboarding around AI speaking practice and fixed a sign-up flow that was losing user data — raising completion from 45% to 88%.",
         meta: cardMeta("Lead Product Designer", "Research, UI/UX Design", "Mobile app", "Edu-tech, B2C"),
         media: "homeOnboarding",
       },
       {
-        slug: "web-designs", company: "LMC", title: "Web designs for Clients in London",
+        slug: null, badge: "⏳ Upcoming", company: "LMC", title: "Web designs for Clients in London",
         summary:
           "Designed 15+ marketing websites for clients in wealth management, e-commerce, gaming and more — from visual direction to responsive layouts.",
         meta: cardMeta("Web Designer", "Visual Design, Web Design", "Client websites · Agency", "Wealth management, gaming, retail, etc.."),
@@ -421,52 +422,61 @@ export const en: Dictionary = {
               type: "row", title: "Objective",
               body: "Create user engagement to help new users get to the value\n- Increase the conversion rate of the final stage of the onboarding funnel\n- Increase the rate of user engagement during the onboarding process",
             },
+            {
+              type: "row", title: "Impacts",
+              body: "Up to 88% of new users now complete onboarding\n- Final registration rate up 28%\n- New users reaching the aha moment up 12%",
+            },
           ],
         },
         {
           layout: "stack",
           blocks: [
+            { type: "stage", number: "1", title: "Solutions" },
             {
-              type: "chapter", number: "01", title: "Friendly Onboarding",
+              type: "solution", title: "1-1. Friendly Onboarding",
               body: "The onboarding process is designed to be user-friendly and engaging, ensuring that new users feel confident while navigating the app for the first time. By utilizing animated UI screens, we provide clear guidance on how to use the app.",
+              frames: [{ media: ["onboardingWelcomeBefore", "onboardingWelcome"], labels: ["Before", "After"], background: "#f9eade" }],
             },
-            { type: "screens", media: ["onboardingWelcome"], beforeLabel },
             {
-              type: "chapter", number: "02", title: "Personalization",
-              body: "The design incorporates personalized elements based on user preferences and behavior. By analyzing insights from user interviews and feedback, we crafted personas to represent different user types. These personas informed the app’s design, ensuring that each user’s experience is tailored to their specific needs and pain points",
-            },
-            { type: "screens", media: ["onboardingTutors", "onboardingClubs"], beforeLabel },
-            {
-              type: "chapter", number: "03", title: "AI Implement (STT)",
+              type: "solution", title: "1-2. AI Implement (STT)",
               body: "Speech-to-text (STT) functionality has been integrated to enhance accessibility and ease of communication within the app. This feature allows users to effortlessly convert spoken language into text, which can then be used in conversations or saved as notes. The integration of AI helps improve the efficiency of communication for all users, including those with hearing impairments or language barriers.",
+              frames: [{ media: ["onboardingStt1"] }, { media: ["onboardingStt2"] }],
             },
             {
-              type: "screens", beforeLabel,
-              media: ["onboardingStt1", "onboardingStt2", "onboardingStt3", "onboardingStt4", "onboardingStt5"],
+              type: "solution", title: "1-3. Personalization",
+              body: "The design incorporates personalized elements based on user preferences and behavior. By analyzing insights from user interviews and feedback, we crafted personas to represent different user types. These personas informed the app’s design, ensuring that each user’s experience is tailored to their specific needs and pain points",
+              frames: [{ media: ["onboardingTutors", "onboardingClubs"] }],
             },
             {
-              type: "chapter", number: "04", title: "Tooltips",
+              type: "solution", title: "1-4. Tooltips",
               body: "Tooltips are strategically placed throughout the app to provide quick, contextual help to users. They offer valuable guidance and explanations without disrupting the user flow, making it easy for users to understand different features and elements of the app as they use it. This ensures a more intuitive experience for both new and returning users.",
+              frames: [{ media: ["onboardingTooltips", "onboardingTooltips2"], background: "#f9eade" }],
             },
-            { type: "screens", media: ["onboardingTooltips", "onboardingTooltips2"], beforeLabel },
-            {
-              type: "chapter", number: "05", title: "Dark Mode",
-              body: "Dark mode was implemented to enhance visual comfort and provide users with an alternative interface that's easier on the eyes, especially in low-light environments. It’s a popular feature that’s widely appreciated for its aesthetic appeal and ability to reduce eye strain during prolonged app usage.",
-            },
-            { type: "screens", media: ["onboardingDark"], beforeLabel },
           ],
         },
         {
           layout: "stack",
           blocks: [
-            { type: "stage", label: "Process", title: "Research" },
+            { type: "stage", number: "2", title: "UX Research" },
             {
-              type: "gallery", title: "Benchmarking", media: ["onboardingBenchmarking"],
+              type: "horizontal", title: "Benchmarking", media: "onboardingBenchmarking",
               body: "To compare and gain more insights into onboarding UX, I started collecting other similar applications that are good examples.\n\nInsight keywords:\n- User value pages\n- Progress indicator bars",
             },
             {
-              type: "gallery", title: "User Flow Diagram", media: ["onboardingFlowDiagram"],
+              type: "horizontal", title: "User Flow Diagram", media: "onboardingFlowDiagram",
               body: "To see how many actions and pages our competitors have compared to our app, I created a user flow diagram with actual screens. This allowed us to clearly compare which parts of our onboarding process involve unnecessary actions and pages.\n\nInsight keywords\n- Unnecessary screens in our app\n- Simple and easy signup process in other apps",
+            },
+            {
+              type: "vertical", title: "User Journey Map", media: "onboardingJourney",
+              body: "To ensure stakeholders understand the specific moments where users struggle and feel frustrated, I created a user journey map that includes the emotions and frustrations users experience at each screen.",
+            },
+            {
+              type: "horizontal", title: "User Interview", media: "onboardingInterview",
+              body: "Before starting ideation, I conducted more than 10 user interviews first to gather their basic background, ultimate needs, and pain points in their life. And additionally, I walked through with them to see the first impression of our app.\n\nInsight keywords\n- Challenges in adapting to new technology\n- Concerns about interacting with new people",
+            },
+            {
+              type: "horizontal", title: "User Testing (Think-aloud)", media: "onboardingTesting",
+              body: "More than 6 user tests were conducted using the think-aloud method to capture users' spontaneous thoughts, reflecting their immediate needs and pain points. I also tested the final designs before implementation to allow for further iteration.\n\nInsight keywords\n- Data loss on a specific page\n- Searability for a list of languages & levels\n- UX writing on signup CTA",
             },
             {
               type: "cards", title: "Insights Summary",
@@ -474,32 +484,20 @@ export const en: Dictionary = {
                 { mark: "💌", title: "User Value Delivery", body: "Highlighting a user value section with the core features and benefits users get from the app" },
                 { mark: "🎨", title: "Friendly Illustration", body: "Utilizing interactive and intuitive illustrations to enhance user engagement" },
                 { mark: "⚙️", title: "Optimized User Flow", body: "Removing unnecessary screens helps new users reach their goals faster, saving them time" },
-              ],
-            },
-            {
-              type: "gallery", title: "User Interview", media: ["onboardingInterview"],
-              body: "Before starting ideation, I conducted more than 10 user interviews first to gather their basic background, ultimate needs, and pain points in their life. And additionally, I walked through with them to see the first impression of our app.\n\nInsight keywords\n- Challenges in adapting to new technology\n- Concerns about interacting with new people",
-            },
-            {
-              type: "gallery", title: "User Testing (Think-aloud)", media: ["onboardingTesting"],
-              body: "More than 6 user tests were conducted using the think-aloud method to capture users' spontaneous thoughts, reflecting their immediate needs and pain points. I also tested the final designs before implementation to allow for further iteration.\n\nInsight keywords\n- Data loss on a specific page\n- Searability for a list of languages & levels\n- UX writing on signup CTA",
-            },
-            {
-              type: "cards", title: "Insights Summary",
-              items: [
                 { mark: "🔎", title: "Not Searchable", body: "Users struggled to find native and target languages by typing keywords into the list" },
                 { mark: "✍🏻", title: "Unwelcoming UX Writing", body: "Introverted or beginner users hesitated upon seeing the 'Join' button text when entering voice rooms." },
                 { mark: "💦", title: "Data Loss through OAuth", body: "Users signing up with OAuth on the login page skip the entire onboarding process and lost the stored data." },
               ],
             },
-            { type: "stage", label: "Process", title: "Define" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "3", title: "Define" },
             {
               type: "vertical", title: "Persona", media: "onboardingPersona",
               body: "Based on insights from interviews to identify and understand our target users, I created 4 personas that detail their backgrounds, needs, and pain points, which I shared with our product team. I categorized the personas into 4 roles—speaker, listener, teacher, and student—to clarify their specific needs and challenges.",
-            },
-            {
-              type: "vertical", title: "User Journey Map", media: "onboardingJourney",
-              body: "To ensure stakeholders understand the specific moments where users struggle and feel frustrated, I created a user journey map that includes the emotions and frustrations users experience at each screen.",
             },
             {
               type: "cards", title: "Define Problems", variant: "step",
@@ -509,7 +507,12 @@ export const en: Dictionary = {
                 { mark: "3", title: "Not Personalized Content", body: "Irrelevant and non-personalized content gave new users the impression that the app was not suited to their needs" },
               ],
             },
-            { type: "stage", label: "Process", title: "Ideation" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "4", title: "Ideation" },
             {
               type: "vertical", title: "User Flow", media: "onboardingUserFlow",
               body: "We restructured the user flow to optimize screens and overall experience by adjusting the order of pages, adding new pages, and creating new flows for improved navigation, ensuring that new users can experience a quick onboarding.",
@@ -522,7 +525,21 @@ export const en: Dictionary = {
               type: "vertical", title: "Wireframing", media: "onboardingWireframes",
               body: "After finalizing the user flow and screens, we created schematic layouts that define the structure and functionality of each screen.",
             },
-            { type: "gallery", media: ["onboardingFinal1", "onboardingFinal2"], fullBleed: true, background: "#fceee5" },
+          ],
+        },
+        {
+          layout: "plain",
+          blocks: [
+            // Figma: the band fades in from the page background over its top 12.5%
+            {
+              type: "gallery", media: ["onboardingFinal2", "onboardingFinal1"], fullBleed: true,
+              background: "linear-gradient(to bottom, var(--color-bg), #fceee5 12.5%)",
+            },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
             {
               type: "gallery", title: "Visual assets", columns: 3,
               body: "I contributed to creating visual assets for in-app ads, banners, marketing, and social media content for the product. This included illustrations, iconography, pictograms, and videography.",
@@ -534,9 +551,14 @@ export const en: Dictionary = {
             {
               type: "gallery", title: "Collaboration with Team and External Partners",
               body: "Clear communication and feedback are essential in an agile environment. I regularly collaborated with developers and designers throughout the UX/UI process, ensuring seamless updates and progress. To refresh my perspective and gain new insights, I attended UX research meetups, which helped me gather valuable knowledge that wasn't available within the company.",
-              media: ["onboardingCollab1", "onboardingCollab2", "onboardingCollab3"],
+              media: ["onboardingCollab1", "onboardingCollab3"],
             },
-            { type: "stage", label: "Process", title: "Impacts" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "5", title: "Impacts" },
             {
               type: "cards", variant: "figure",
               items: [

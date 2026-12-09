@@ -1,18 +1,37 @@
-.hero { display: flex; flex-direction: column; gap: var(--space-20); padding-block: 200px 240px; }
+/* Figma 1:26: 200px above the intro, 100px to the gallery, 100px to the cards */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 200px var(--space-100); }
+/* The text takes the full row; the clock overlaps its right side, as in Figma */
+.hero > * { grid-row: 1; }
+.text { grid-column: 1 / -1; }
+.clock { grid-column: 2; align-self: end; }
+.text { display: flex; flex-direction: column; gap: var(--space-20); max-width: 900px; }
 .title { font: var(--type-display-lg); letter-spacing: var(--tracking-heading); }
 .title span { display: block; }
-.title em { font-family: var(--font-accent); font-weight: 400; font-style: italic; font-size: 1.0714em; line-height: 1.2; letter-spacing: -0.0373em; }
+.title em { font-family: var(--font-accent); font-weight: 400; font-style: italic; font-size: 1.1538em; line-height: 1.2; letter-spacing: -0.0373em; }
 /* Figma pulls the second line up by 12px */
 .title span:first-child { margin-bottom: -12px; }
-.intro { font: var(--type-heading-sm); letter-spacing: var(--tracking-heading); color: var(--color-text-tertiary); }
+.intro { max-width: 329px; font: var(--type-heading-xsm); letter-spacing: var(--tracking-heading); color: var(--color-text-tertiary); }
+/* The clock pill sits at the right, level with the intro's last lines */
+.clock { margin-bottom: 19px; }
+
+.gallery {
+  display: grid; grid-template-columns: 560fr 210fr 210fr; grid-template-rows: repeat(2, 229px);
+  gap: 10px; padding-bottom: var(--space-100);
+}
+.large { grid-row: 1 / 3; }
+.large, .tile { border: 1px solid var(--color-border); overflow: hidden; }
+
 .cards { display: flex; flex-direction: column; gap: var(--space-80); padding-bottom: 125px; }
 
 @media (max-width: 900px) {
-  .hero { padding-block: 100px 120px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-40); padding-block: 100px var(--space-80); }
   .title span { display: inline; }
-  .cards { gap: var(--space-80); padding-bottom: var(--space-80); }
+  .clock { margin: 0; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; padding-bottom: var(--space-80); }
+  .large { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 560 / 469; }
+  .tile { aspect-ratio: 210 / 229; }
+  .cards { padding-bottom: var(--space-80); }
 }
 @media (max-width: 600px) {
-  .hero { padding-block: 56px 72px; }
-  .intro { white-space: normal; }
+  .hero { padding-block: 56px var(--space-40); }
 }

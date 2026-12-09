@@ -12,7 +12,6 @@ const sampleQuote = "직원으로서, 빈 주차 공간을 찾는 데 드는 시
 const interviewIntro =
   "어드민/CS 팀원 [N]명에게 신고를 어떻게 처리하는지 인터뷰했습니다. 세 가지가 눈에 띄었습니다:";
 /** Project 03 "screens" toggle, as on the original page */
-const beforeLabel = { show: "이전 디자인 보기", showing: "이전 디자인" };
 const scope = { label: "범위", value: "전략,\nUI/UX 디자인,\n리서치" };
 
 // Memoji avatars for the project 01 chat bubbles, cropped as in Figma
@@ -43,35 +42,37 @@ const refundPoints = [
 export const ko: Dictionary = {
   siteTitle: "Goeun — 프로덕트 디자이너",
   siteDescription: "AI 기반 앱과 그 뒤의 내부 도구를 만드는 프로덕트 디자이너",
-  nav: { label: "주 메뉴", work: "작업", about: "소개", cv: "이력서 다운로드", contact: "연락처", language: "언어" },
+  nav: { label: "주 메뉴", work: "작업", about: "소개", cv: "이력서", contact: "이메일", language: "언어" },
   home: {
     hero: { before: "", accent: "AI", after: " 기반 앱과 그 뒤의", line2: "내부 도구를 만드는 프로덕트 디자이너" },
     intro:
-      "3년간 AI 음성 앱과 어드민 도구를 디자인했고,\n최근에는 런던의 에이전시 LMC에서 비주얼 웹 디자인을 했습니다",
+      "3년간 AI 음성 앱과 어드민 도구를 디자인했고, 최근에는 런던의 에이전시 LMC에서 비주얼 웹 디자인을 했습니다",
+    password: { label: "비밀번호", placeholder: "비밀번호를 입력하세요..", submit: "열기", close: "닫기", wrong: "비밀번호가 맞지 않아요. 다시 입력해 주세요." },
+    timeLabel: "서울과 런던 시간: 누르면 그 도시의 낮과 밤에 맞춰 라이트·다크 모드로 바뀝니다",
     cards: [
       {
-        slug: "admin-dashboard", company: "Hilokal", title: "더 안전한 커뮤니티, 공정하게 돌아올 기회",
+        slug: "admin-dashboard", badge: "❤️ 자세히 보기", company: "Hilokal", title: "더 안전한 커뮤니티, 공정하게 돌아올 기회",
         summary:
           "어드민이 신고를 처리하는 방식을 다시 디자인했습니다. 근거를 한 화면에 모으고, 경고부터 IP 차단까지 단계별 조치와 인앱 이의 신청을 더해 판단은 빨라지고 잘못 차단된 사용자는 돌아올 길이 생겼습니다.",
         meta: cardMeta("리드 프로덕트 디자이너", "전략, UI/UX 디자인, 리서치", "내부 도구 · 웹", "에듀테크"),
         media: "homeAdmin",
       },
       {
-        slug: "bean-system", upcoming: "🔒 준비 중", company: "Hilokal", title: "수업부터 정산까지, 한곳에서",
+        slug: null, locked: "bean-system", badge: "🔒 비밀번호 필요", company: "Hilokal", title: "수업부터 정산까지, 한곳에서",
         summary:
           "수업, 수익, 잔액, 출금을 연결하는 튜터 대시보드를 디자인했습니다. 튜터는 얼마를 벌었고 어떻게 받는지 정확히 알 수 있게 되었습니다.",
         meta: cardMeta("리드 프로덕트 디자이너", "리서치, 전략, UI/UX 디자인", "튜터 대시보드 · 웹", "에듀테크"),
         media: "homeBean",
       },
       {
-        slug: "ai-onboarding", company: "Hilokal", title: "긴장한 초보자를 첫 AI 음성 방으로",
+        slug: "ai-onboarding", badge: "❤️ 자세히 보기", company: "Hilokal", title: "긴장한 초보자를 첫 AI 음성 방으로",
         summary:
           "AI 말하기 연습을 중심으로 온보딩을 다시 디자인하고, 사용자 데이터가 사라지던 가입 흐름을 고쳐 완료율을 45%에서 88%로 높였습니다.",
         meta: cardMeta("리드 프로덕트 디자이너", "리서치, UI/UX 디자인", "모바일 앱", "에듀테크, B2C"),
         media: "homeOnboarding",
       },
       {
-        slug: "web-designs", company: "LMC", title: "런던 클라이언트를 위한 웹 디자인",
+        slug: null, badge: "⏳ 준비 중", company: "LMC", title: "런던 클라이언트를 위한 웹 디자인",
         summary:
           "자산 관리, 이커머스, 게임 등 다양한 분야의 클라이언트를 위해 15개 이상의 마케팅 웹사이트를 디자인했습니다. 비주얼 방향부터 반응형 레이아웃까지 맡았습니다.",
         meta: cardMeta("웹 디자이너", "비주얼 디자인, 웹 디자인", "클라이언트 웹사이트 · 에이전시", "자산 관리, 게임, 리테일 등"),
@@ -415,52 +416,61 @@ export const ko: Dictionary = {
               type: "row", title: "목표",
               body: "신규 사용자가 앱의 가치에 닿을 수 있도록 참여를 이끌어 내기\n- 온보딩 퍼널 마지막 단계의 전환율 높이기\n- 온보딩 중 사용자 참여율 높이기",
             },
+            {
+              type: "row", title: "임팩트",
+              body: "신규 사용자의 최대 88%가 온보딩을 마치게 되었습니다\n- 최종 가입률 28% 증가\n- 아하 모먼트에 닿은 신규 사용자 12% 증가",
+            },
           ],
         },
         {
           layout: "stack",
           blocks: [
+            { type: "stage", number: "1", title: "해결책" },
             {
-              type: "chapter", number: "01", title: "친근한 온보딩",
+              type: "solution", title: "1-1. 친근한 온보딩",
               body: "신규 사용자가 앱을 처음 탐색할 때 자신감을 느끼도록, 쉽고 몰입감 있는 온보딩을 디자인했습니다. 애니메이션이 있는 UI 화면으로 앱 사용법을 분명하게 안내합니다.",
+              frames: [{ media: ["onboardingWelcomeBefore", "onboardingWelcome"], labels: ["개선 전", "개선 후"], background: "#f9eade" }],
             },
-            { type: "screens", media: ["onboardingWelcome"], beforeLabel },
             {
-              type: "chapter", number: "02", title: "개인화",
-              body: "사용자의 선호와 행동을 바탕으로 개인화 요소를 넣었습니다. 사용자 인터뷰와 피드백에서 얻은 인사이트로 사용자 유형별 페르소나를 만들었고, 이 페르소나를 기준으로 각 사용자의 니즈와 불편에 맞춘 경험을 디자인했습니다.",
-            },
-            { type: "screens", media: ["onboardingTutors", "onboardingClubs"], beforeLabel },
-            {
-              type: "chapter", number: "03", title: "AI 도입 (STT)",
+              type: "solution", title: "1-2. AI 도입 (STT)",
               body: "접근성과 소통의 편의를 높이기 위해 음성 인식(STT) 기능을 넣었습니다. 사용자는 말한 내용을 손쉽게 텍스트로 바꿔 대화에 쓰거나 메모로 저장할 수 있습니다. 청각 장애나 언어 장벽이 있는 사용자를 포함해 모든 사용자의 소통이 더 효율적이 됩니다.",
+              frames: [{ media: ["onboardingStt1"] }, { media: ["onboardingStt2"] }],
             },
             {
-              type: "screens", beforeLabel,
-              media: ["onboardingStt1", "onboardingStt2", "onboardingStt3", "onboardingStt4", "onboardingStt5"],
+              type: "solution", title: "1-3. 개인화",
+              body: "사용자의 선호와 행동을 바탕으로 개인화 요소를 넣었습니다. 사용자 인터뷰와 피드백에서 얻은 인사이트로 사용자 유형별 페르소나를 만들었고, 이 페르소나를 기준으로 각 사용자의 니즈와 불편에 맞춘 경험을 디자인했습니다.",
+              frames: [{ media: ["onboardingTutors", "onboardingClubs"] }],
             },
             {
-              type: "chapter", number: "04", title: "툴팁",
+              type: "solution", title: "1-4. 툴팁",
               body: "앱 곳곳에 툴팁을 두어 필요한 순간에 바로 도움을 줍니다. 흐름을 끊지 않고 기능과 요소를 설명해, 신규 사용자와 기존 사용자 모두 더 직관적으로 앱을 쓸 수 있습니다.",
+              frames: [{ media: ["onboardingTooltips", "onboardingTooltips2"], background: "#f9eade" }],
             },
-            { type: "screens", media: ["onboardingTooltips", "onboardingTooltips2"], beforeLabel },
-            {
-              type: "chapter", number: "05", title: "다크 모드",
-              body: "특히 어두운 환경에서 눈이 편하도록 다크 모드를 도입했습니다. 보기 좋고, 오래 사용할 때 눈의 피로를 줄여 주어 많은 사용자가 반기는 기능입니다.",
-            },
-            { type: "screens", media: ["onboardingDark"], beforeLabel },
           ],
         },
         {
           layout: "stack",
           blocks: [
-            { type: "stage", label: "프로세스", title: "리서치" },
+            { type: "stage", number: "2", title: "UX 리서치" },
             {
-              type: "gallery", title: "벤치마킹", media: ["onboardingBenchmarking"],
+              type: "horizontal", title: "벤치마킹", media: "onboardingBenchmarking",
               body: "온보딩 UX를 비교하고 인사이트를 얻기 위해, 좋은 사례가 되는 비슷한 앱들을 모았습니다.\n\n인사이트 키워드\n- 사용자 가치 페이지\n- 진행 표시 바",
             },
             {
-              type: "gallery", title: "유저 플로우 다이어그램", media: ["onboardingFlowDiagram"],
+              type: "horizontal", title: "유저 플로우 다이어그램", media: "onboardingFlowDiagram",
               body: "경쟁 앱과 우리 앱의 동작과 페이지 수를 비교하기 위해, 실제 화면으로 유저 플로우 다이어그램을 만들었습니다. 덕분에 우리 온보딩의 어느 부분에 불필요한 동작과 페이지가 있는지 분명하게 비교할 수 있었습니다.\n\n인사이트 키워드\n- 우리 앱의 불필요한 화면\n- 다른 앱의 쉽고 간단한 가입 과정",
+            },
+            {
+              type: "vertical", title: "사용자 여정 지도", media: "onboardingJourney",
+              body: "이해관계자들이 사용자가 어려움과 답답함을 느끼는 순간을 정확히 이해하도록, 화면마다 사용자가 겪는 감정과 불편을 담은 여정 지도를 만들었습니다.",
+            },
+            {
+              type: "horizontal", title: "사용자 인터뷰", media: "onboardingInterview",
+              body: "아이디에이션 전에 10명 이상을 인터뷰해 배경, 궁극적인 니즈, 생활 속 불편을 들었습니다. 또 함께 앱을 살펴보며 첫인상을 확인했습니다.\n\n인사이트 키워드\n- 새로운 기술에 적응하는 어려움\n- 낯선 사람과 대화하는 것에 대한 걱정",
+            },
+            {
+              type: "horizontal", title: "사용자 테스트 (소리 내어 생각하기)", media: "onboardingTesting",
+              body: "소리 내어 생각하기(think-aloud) 방식으로 6회 이상 사용자 테스트를 진행해, 즉각적인 니즈와 불편이 드러나는 생각을 그대로 들었습니다. 최종 디자인도 개발 전에 테스트해 한 번 더 개선할 수 있었습니다.\n\n인사이트 키워드\n- 특정 페이지에서의 데이터 유실\n- 언어와 레벨 목록의 검색성\n- 가입 CTA의 UX 라이팅",
             },
             {
               type: "cards", title: "인사이트 요약",
@@ -468,32 +478,20 @@ export const ko: Dictionary = {
                 { mark: "💌", title: "사용자 가치 전달", body: "앱의 핵심 기능과 사용자가 얻는 혜택을 보여 주는 가치 섹션 강조" },
                 { mark: "🎨", title: "친근한 일러스트", body: "인터랙티브하고 직관적인 일러스트로 참여 높이기" },
                 { mark: "⚙️", title: "최적화된 유저 플로우", body: "불필요한 화면을 없애 신규 사용자가 더 빨리 목표에 닿고 시간을 아끼도록" },
-              ],
-            },
-            {
-              type: "gallery", title: "사용자 인터뷰", media: ["onboardingInterview"],
-              body: "아이디에이션 전에 10명 이상을 인터뷰해 배경, 궁극적인 니즈, 생활 속 불편을 들었습니다. 또 함께 앱을 살펴보며 첫인상을 확인했습니다.\n\n인사이트 키워드\n- 새로운 기술에 적응하는 어려움\n- 낯선 사람과 대화하는 것에 대한 걱정",
-            },
-            {
-              type: "gallery", title: "사용자 테스트 (소리 내어 생각하기)", media: ["onboardingTesting"],
-              body: "소리 내어 생각하기(think-aloud) 방식으로 6회 이상 사용자 테스트를 진행해, 즉각적인 니즈와 불편이 드러나는 생각을 그대로 들었습니다. 최종 디자인도 개발 전에 테스트해 한 번 더 개선할 수 있었습니다.\n\n인사이트 키워드\n- 특정 페이지에서의 데이터 유실\n- 언어와 레벨 목록의 검색성\n- 가입 CTA의 UX 라이팅",
-            },
-            {
-              type: "cards", title: "인사이트 요약",
-              items: [
                 { mark: "🔎", title: "검색이 안 됨", body: "사용자는 목록에 키워드를 입력해 모국어와 배우려는 언어를 찾는 데 어려움을 겪었습니다" },
                 { mark: "✍🏻", title: "환영받지 못하는 UX 라이팅", body: "내향적이거나 초보인 사용자는 음성 방에 들어갈 때 'Join' 버튼 문구를 보고 망설였습니다." },
                 { mark: "💦", title: "OAuth로 인한 데이터 유실", body: "로그인 페이지에서 OAuth로 가입한 사용자는 온보딩 전체를 건너뛰고 입력한 데이터를 잃었습니다." },
               ],
             },
-            { type: "stage", label: "프로세스", title: "정의" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "3", title: "정의" },
             {
               type: "vertical", title: "페르소나", media: "onboardingPersona",
               body: "인터뷰 인사이트를 바탕으로 타깃 사용자를 이해하기 위해, 배경과 니즈, 불편을 담은 페르소나 4개를 만들어 제품팀과 공유했습니다. 각자의 니즈와 어려움이 분명하도록 말하는 사람, 듣는 사람, 선생님, 학생의 4가지 역할로 나눴습니다.",
-            },
-            {
-              type: "vertical", title: "사용자 여정 지도", media: "onboardingJourney",
-              body: "이해관계자들이 사용자가 어려움과 답답함을 느끼는 순간을 정확히 이해하도록, 화면마다 사용자가 겪는 감정과 불편을 담은 여정 지도를 만들었습니다.",
             },
             {
               type: "cards", title: "문제 정의", variant: "step",
@@ -503,7 +501,12 @@ export const ko: Dictionary = {
                 { mark: "3", title: "개인화되지 않은 콘텐츠", body: "관련 없고 개인화되지 않은 콘텐츠 때문에 신규 사용자는 앱이 자신에게 맞지 않는다고 느꼈습니다" },
               ],
             },
-            { type: "stage", label: "프로세스", title: "아이디에이션" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "4", title: "아이디에이션" },
             {
               type: "vertical", title: "유저 플로우", media: "onboardingUserFlow",
               body: "페이지 순서를 바꾸고, 새 페이지를 더하고, 내비게이션을 위한 새 흐름을 만들어 유저 플로우를 다시 구성했습니다. 신규 사용자가 빠르게 온보딩을 마칠 수 있도록 화면과 전체 경험을 다듬었습니다.",
@@ -516,7 +519,21 @@ export const ko: Dictionary = {
               type: "vertical", title: "와이어프레임", media: "onboardingWireframes",
               body: "유저 플로우와 화면을 확정한 뒤, 각 화면의 구조와 기능을 정의하는 와이어프레임을 만들었습니다.",
             },
-            { type: "gallery", media: ["onboardingFinal1", "onboardingFinal2"], fullBleed: true, background: "#fceee5" },
+          ],
+        },
+        {
+          layout: "plain",
+          blocks: [
+            // Figma: the band fades in from the page background over its top 12.5%
+            {
+              type: "gallery", media: ["onboardingFinal2", "onboardingFinal1"], fullBleed: true,
+              background: "linear-gradient(to bottom, var(--color-bg), #fceee5 12.5%)",
+            },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
             {
               type: "gallery", title: "비주얼 에셋", columns: 3,
               body: "인앱 광고, 배너, 마케팅, SNS 콘텐츠에 쓰인 비주얼 에셋을 만들었습니다. 일러스트, 아이콘, 픽토그램, 영상 작업을 포함합니다.",
@@ -528,9 +545,14 @@ export const ko: Dictionary = {
             {
               type: "gallery", title: "팀, 외부 파트너와의 협업",
               body: "애자일 환경에서는 분명한 소통과 피드백이 중요합니다. UX/UI 과정 내내 개발자, 디자이너와 꾸준히 협업하며 업데이트와 진행 상황을 맞췄습니다. 새로운 시각과 인사이트를 얻기 위해 UX 리서치 밋업에도 참여해, 회사 안에서는 얻기 어려운 지식을 쌓았습니다.",
-              media: ["onboardingCollab1", "onboardingCollab2", "onboardingCollab3"],
+              media: ["onboardingCollab1", "onboardingCollab3"],
             },
-            { type: "stage", label: "프로세스", title: "임팩트" },
+          ],
+        },
+        {
+          layout: "stack",
+          blocks: [
+            { type: "stage", number: "5", title: "임팩트" },
             {
               type: "cards", variant: "figure",
               items: [

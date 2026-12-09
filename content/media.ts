@@ -14,8 +14,8 @@ export type Media = {
   aspectRatio?: string;
   /** Served exactly as exported, without Next.js resizing or recompressing it */
   original?: boolean;
-  /** The screen before the redesign, shown by the "screens" block's toggle */
-  before?: string;
+  /** A faint outline, for images with a white edge */
+  outlined?: boolean;
   /** Spans the full browser width */
   fullBleed?: boolean;
 };
@@ -25,8 +25,6 @@ const lightGrey = "rgba(0, 0, 0, 0.1)";
 const square: Placement = { left: 7.06, top: 13.33, width: 85.87, height: 73.33 };
 const wide: Placement = { left: 26.2, top: 7.66, width: 47.6, height: 84.69 };
 
-/** Matches the screens' own background, as set in Figma */
-const peach = "#f9eade";
 const p03 = (name: string) => `/images/project-03/${name}.webp`;
 /** An image shown whole at its own proportions */
 const natural = (name: string, width: number, height: number, alt: Media["alt"], extra: Partial<Media> = {}): Media => ({
@@ -34,12 +32,36 @@ const natural = (name: string, width: number, height: number, alt: Media["alt"],
 });
 /** Vertical blocks keep the 1000 × 480 frame in Figma and crop the image to it */
 const inWideFrame: Partial<Media> = { aspectRatio: undefined };
-const screen = (name: string, width: number, height: number, alt: Media["alt"], extra: Partial<Media> = {}) =>
-  natural(name, width, height, alt, { before: p03(`${name}-before`), ...extra });
+/** Horizontal blocks show the image in a 480 × 410 frame with a faint outline */
+const inShortFrame = (fit: Media["fit"] = "cover"): Partial<Media> => ({ aspectRatio: "480 / 410", fit, outlined: true });
+/** Phone screens fill a fixed 262.5 × 565.5 frame (see ScreenFrame) */
+const screen = natural;
 
 const define = <T extends Record<string, Media>>(media: T): Record<keyof T, Media> => media;
 
 export const media = define({
+  // Home gallery under the intro: one large video tile and four small tiles
+  homeReportCenter: {
+    src: "/images/home/report-center-poster.webp", video: "/videos/home/report-center.mp4",
+    background: "transparent", fit: "cover", original: true,
+    alt: { en: "Reviewing a report in the admin Report Center", ko: "어드민 신고 센터에서 신고를 검토하는 화면" },
+  },
+  homeGallery1: {
+    src: "/images/home/gallery-1.webp", background: "transparent", fit: "cover", original: true,
+    alt: { en: "Warm-up chat with the AI tutor and grammar feedback", ko: "AI 튜터와의 워밍업 대화와 문법 피드백" },
+  },
+  homeGallery2: {
+    src: "/images/home/gallery-2.webp", background: "transparent", fit: "cover", original: true,
+    alt: { en: "Tutor dashboard with lessons and earnings", ko: "수업과 수익을 보여주는 튜터 대시보드" },
+  },
+  homeGallery3: {
+    src: "/images/home/gallery-3.webp", background: "transparent", fit: "cover", original: true,
+    alt: { en: "Weekly booking calendar", ko: "주간 예약 캘린더" },
+  },
+  homeGallery4: {
+    src: "/images/home/gallery-4.webp", background: "#fafafa", fit: "cover", original: true,
+    alt: { en: "Restaurant website shown on a laptop, tablet and phone", ko: "노트북, 태블릿, 휴대폰에 띄운 레스토랑 웹사이트" },
+  },
   homeAdmin: {
     src: "/images/home/admin-dashboard.webp", background: "#d6a44a", fit: square, original: true,
     alt: { en: "Report detail screen of the admin dashboard", ko: "어드민 대시보드의 신고 상세 화면" },
@@ -130,31 +152,26 @@ export const media = define({
     src: "/images/project-03/hero.jpg", background: "transparent", fit: "cover", fullBleed: true, original: true,
     alt: { en: "Redesigned onboarding screens of the HiLokal app", ko: "다시 디자인한 HiLokal 앱 온보딩 화면" },
   },
+  onboardingWelcomeBefore: screen("onboarding-before", 738, 1614, { en: "Welcome screen before the redesign", ko: "개선 전 환영 화면" }),
   onboardingWelcome: screen("onboarding", 738, 1614, { en: "Animated welcome screen", ko: "애니메이션이 있는 환영 화면" }, {
-    src: p03("onboarding-poster"), video: "/videos/project-03/onboarding.mp4", background: peach,
+    src: p03("onboarding-poster"), video: "/videos/project-03/onboarding.mp4",
+  }),
+  onboardingStt1: screen("stt-1-poster", 632, 1382, { en: "Warm-up with the AI tutor, Goguma", ko: "AI 튜터 고구마와의 워밍업" }, {
+    video: "/videos/project-03/stt-1.mp4",
+  }),
+  onboardingStt2: screen("stt-2-poster", 632, 1382, { en: "Analysing the user's speaking", ko: "사용자의 말하기를 분석하는 화면" }, {
+    video: "/videos/project-03/stt-2.mp4",
   }),
   onboardingTutors: screen("personalization-1", 283, 612, { en: "Recommended verified tutors", ko: "추천 인증 튜터 목록" }),
   onboardingClubs: screen("personalization-2", 283, 615, { en: "Recommended language clubs", ko: "추천 언어 클럽 목록" }),
-  ...Object.fromEntries(([
-    [374, "Warm-up with the AI tutor", "AI 튜터와 워밍업"],
-    [375, "Premium welcome offer", "프리미엄 웰컴 오퍼"],
-    [375, "Speaking practice with the AI tutor", "AI 튜터와 말하기 연습"],
-    [375, "Practice complete", "연습 완료"],
-    [375, "Progress after the first practice", "첫 연습 후 진행 상황"],
-  ] as const).map(([width, en, ko], i) => [
-    `onboardingStt${i + 1}`, screen(`stt-${i + 1}`, width, 812, { en, ko }, i ? {} : { background: peach }),
-  ])) as Record<
-    "onboardingStt1" | "onboardingStt2" | "onboardingStt3" | "onboardingStt4" | "onboardingStt5", Media
-  >,
   onboardingTooltips: screen("tooltips", 684, 1370, { en: "Tooltip on the level-up screen", ko: "레벨업 화면의 툴팁" }, {
     src: p03("tooltips-poster"), video: "/videos/project-03/tooltips.mp4",
   }),
   onboardingTooltips2: screen("tooltips-2", 684, 1481, { en: "Tooltip on the home screen", ko: "홈 화면의 툴팁" }),
-  onboardingDark: screen("dark-mode", 1958, 1400, { en: "Screens in dark mode", ko: "다크 모드 화면" }),
-  onboardingBenchmarking: natural("benchmarking", 1400, 1200, { en: "Onboarding screens of similar apps", ko: "비슷한 앱의 온보딩 화면" }),
-  onboardingFlowDiagram: natural("user-flow-diagram", 1400, 1263, { en: "User flow diagram with real screens", ko: "실제 화면으로 만든 유저 플로우 다이어그램" }),
-  onboardingInterview: natural("user-interview", 1400, 1083, { en: "Remote user interview", ko: "원격 사용자 인터뷰" }),
-  onboardingTesting: natural("user-testing", 1189, 1018, { en: "Think-aloud user test", ko: "소리 내어 생각하기 사용자 테스트" }),
+  onboardingBenchmarking: natural("benchmarking", 1400, 1200, { en: "Onboarding screens of similar apps", ko: "비슷한 앱의 온보딩 화면" }, inShortFrame("contain")),
+  onboardingFlowDiagram: natural("user-flow-diagram", 1400, 1263, { en: "User flow diagram with real screens", ko: "실제 화면으로 만든 유저 플로우 다이어그램" }, inShortFrame()),
+  onboardingInterview: natural("user-interview", 1400, 1083, { en: "Remote user interview", ko: "원격 사용자 인터뷰" }, inShortFrame()),
+  onboardingTesting: natural("user-testing", 1189, 1018, { en: "Think-aloud user test", ko: "소리 내어 생각하기 사용자 테스트" }, inShortFrame()),
   onboardingPersona: natural("persona", 2000, 1100, { en: "Personas", ko: "페르소나" }, inWideFrame),
   onboardingJourney: natural("journey-map", 2000, 1100, { en: "User journey map", ko: "사용자 여정 지도" }, inWideFrame),
   onboardingUserFlow: natural("user-flow", 2000, 451, { en: "Restructured user flow", ko: "다시 구성한 유저 플로우" }, { ...inWideFrame, fit: "contain" }),

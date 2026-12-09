@@ -32,11 +32,15 @@
   .bubbles > li { min-height: 0; }
 }
 
-.stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; padding-top: var(--space-40); }
-.stage p { color: var(--color-text-tertiary); }
-.stage h2 { font: var(--type-heading-xlg); letter-spacing: var(--tracking-heading); }
+/* Figma: number (Space Grotesk) over the title, 20px apart */
+.stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-20); text-align: center; }
+.stageNumber { font: 400 26px/1.2 var(--font-stage); letter-spacing: var(--tracking-heading); }
 
-.cards { display: flex; flex-direction: column; align-items: center; gap: var(--space-40); padding: var(--space-40); border: 1px solid var(--black-15); }
+/* Heading and text, 40px above the screen frames, frames 20px apart */
+.solution { display: flex; flex-direction: column; gap: var(--space-40); }
+.frames { display: flex; flex-direction: column; gap: var(--space-20); }
+
+.cards { display: flex; flex-direction: column; align-items: center; gap: var(--space-40); padding: var(--space-40); border: 1px solid var(--color-border); }
 .cards ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-40); width: 100%; }
 .cards li { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
 .cards li p:last-child { color: var(--color-text-secondary); }
@@ -51,6 +55,8 @@
 .full { grid-column: 1 / -1; }
 /* Full browser width; the gap scales with it, as in Figma (34.5px at 1728px) */
 .bleed { width: 100vw; margin-inline: calc(50% - 50vw); gap: 2vw; }
+/* A coloured band starts 120px above its images */
+.band { padding-top: 120px; }
 
 @media (max-width: 900px) {
   .gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }

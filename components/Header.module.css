@@ -5,24 +5,33 @@
   min-height: 78px;
   display: flex;
   align-items: center;
-  background: linear-gradient(to bottom, #fff, rgb(255 255 255 / 0));
+  background: linear-gradient(to bottom, var(--color-bg), color-mix(in srgb, var(--color-bg) 0%, transparent));
+  transition: background-color 0.3s;
 }
 .inner {
   width: min(1200px, 100% - 48px);
   margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-40);
+  gap: var(--space-20);
   white-space: nowrap;
 }
-.name { margin-inline-end: auto; }
-.nav { display: flex; gap: var(--space-40); }
-.languages { display: flex; gap: var(--space-12); color: var(--color-text-tertiary); }
-.languages [aria-current] { color: var(--color-text-primary); }
-.inner a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.name { margin-inline-end: auto; font: var(--type-wide-md); font-stretch: 125%; letter-spacing: var(--tracking-body); }
+.nav { display: flex; gap: var(--space-20); }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* KO / EN pill, as in Figma */
+.languages {
+  display: flex; gap: 10px; padding: var(--space-8) var(--space-20);
+  border: 1px solid var(--color-border-subtle); border-radius: 100px;
+  font: var(--type-wide-sm); font-stretch: 125%; letter-spacing: var(--tracking-body);
+  color: var(--color-text-tertiary);
+}
+.languages a { transition: color 0.2s; }
+.languages a:hover, .languages [aria-current] { color: var(--color-text-primary); }
 
 @media (max-width: 700px) {
-  .header { padding-block: 16px; background: linear-gradient(to bottom, #fff 75%, rgb(255 255 255 / 0)); }
+  .header { padding-block: 16px; background: linear-gradient(to bottom, var(--color-bg) 75%, color-mix(in srgb, var(--color-bg) 0%, transparent)); }
   .inner { flex-wrap: wrap; gap: 8px 20px; }
   .nav { order: 1; width: 100%; gap: 20px; font-size: 14px; }
 }

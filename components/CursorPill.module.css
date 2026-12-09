@@ -1,0 +1,17 @@
+/* The outer span moves (set from script); the inner one fades and scales */
+.follower { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.pill {
+  display: block; padding: var(--space-8) var(--space-12); border-radius: 100px; white-space: nowrap;
+  background: var(--color-pill); color: var(--color-text-primary);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  opacity: 0; transform: scale(0.6); transform-origin: top left;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.follower[data-visible] .pill { opacity: 1; transform: scale(1); }
+/* Leaving fades a little faster than arriving */
+.follower:not([data-visible]) .pill { transition-duration: 0.2s, 0.25s; }
+
+@media (hover: none) { .follower { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pill { transform: none; transition: opacity 0.2s ease; }
+}
