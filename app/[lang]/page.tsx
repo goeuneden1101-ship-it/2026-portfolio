@@ -9,6 +9,8 @@ import { isLang } from "@/content/types";
 import styles from "./home.module.css";
 
 /** Figma: one 560 × 469 tile, then a 2 × 2 grid of 210 × 229 tiles */
+// The photo tile fills its frame edge to edge, so it zooms slightly to move; the others sit on white
+const edgeToEdge: MediaId[] = ["homeGallery4"];
 const galleryTiles: MediaId[] = ["homeGallery1", "homeGallery2", "homeGallery3", "homeGallery4"];
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
@@ -34,12 +36,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
       <section className={styles.gallery}>
-        {/* The bordered tile itself moves, so the image is never cropped */}
         <Parallax className={styles.large}>
           <MediaFrame id="homeReportCenter" lang={lang} shape="fill" priority />
         </Parallax>
         {galleryTiles.map((id) => (
-          <Parallax key={id} className={styles.tile}>
+          <Parallax key={id} className={styles.tile} zoom={edgeToEdge.includes(id)}>
             <MediaFrame id={id} lang={lang} shape="fill" />
           </Parallax>
         ))}

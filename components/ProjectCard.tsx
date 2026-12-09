@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { media } from "@/content/media";
 import type { Card, Lang } from "@/content/types";
 import { dictionaries } from "@/content";
 import { CursorPill } from "./CursorPill";
@@ -6,6 +7,12 @@ import { LockedCard } from "./LockedCard";
 import { MediaFrame } from "./MediaFrame";
 import { Parallax } from "./Parallax";
 import styles from "./ProjectCard.module.css";
+
+/** Images that reach the frame's edges need a slight zoom to move; screens with a margin around them do not */
+const fillsFrame = (card: Card) => {
+  const { fit } = media[card.media];
+  return typeof fit === "object" ? fit.width >= 100 || fit.height >= 100 : fit === "cover";
+};
 
 export function ProjectCard({ card, lang, priority }: { card: Card; lang: Lang; priority?: boolean }) {
   const body = (
@@ -27,7 +34,7 @@ export function ProjectCard({ card, lang, priority }: { card: Card; lang: Lang; 
         </dl>
       </div>
       <div className={styles.media}>
-        <Parallax>
+        <Parallax zoom={fillsFrame(card)}>
           <MediaFrame id={card.media} lang={lang} shape="card" priority={priority} />
         </Parallax>
         {/* Touch screens: a fixed label on the image */}
