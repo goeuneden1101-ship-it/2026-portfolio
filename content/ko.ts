@@ -58,18 +58,18 @@ export const ko: Dictionary = {
         media: "homeAdmin",
       },
       {
-        slug: null, locked: "bean-system", badge: "🔒 비밀번호 필요", company: "Hilokal", title: "수업부터 정산까지, 한곳에서",
-        summary:
-          "수업, 수익, 잔액, 출금을 연결하는 튜터 대시보드를 디자인했습니다. 튜터는 얼마를 벌었고 어떻게 받는지 정확히 알 수 있게 되었습니다.",
-        meta: cardMeta("리드 프로덕트 디자이너", "리서치, 전략, UI/UX 디자인", "튜터 대시보드 · 웹", "에듀테크"),
-        media: "homeBean",
-      },
-      {
         slug: "ai-onboarding", badge: "❤️ 자세히 보기", company: "Hilokal", title: "긴장한 초보자를 첫 AI 음성 방으로",
         summary:
           "AI 말하기 연습을 중심으로 온보딩을 다시 디자인하고, 사용자 데이터가 사라지던 가입 흐름을 고쳐 완료율을 45%에서 88%로 높였습니다.",
         meta: cardMeta("리드 프로덕트 디자이너", "리서치, UI/UX 디자인", "모바일 앱", "에듀테크, B2C"),
         media: "homeOnboarding",
+      },
+      {
+        slug: null, locked: "bean-system", badge: "🔒 비밀번호 필요", company: "Hilokal", title: "수업부터 정산까지, 한곳에서",
+        summary:
+          "수업, 수익, 잔액, 출금을 연결하는 튜터 대시보드를 디자인했습니다. 튜터는 얼마를 벌었고 어떻게 받는지 정확히 알 수 있게 되었습니다.",
+        meta: cardMeta("리드 프로덕트 디자이너", "리서치, 전략, UI/UX 디자인", "튜터 대시보드 · 웹", "에듀테크"),
+        media: "homeBean",
       },
       {
         slug: null, badge: "⏳ 준비 중", company: "LMC", title: "런던 클라이언트를 위한 웹 디자인",

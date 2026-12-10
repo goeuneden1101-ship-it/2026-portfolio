@@ -40,28 +40,6 @@ const screen = natural;
 const define = <T extends Record<string, Media>>(media: T): Record<keyof T, Media> => media;
 
 export const media = define({
-  // Home gallery under the intro: one large video tile and four small tiles
-  homeReportCenter: {
-    src: "/images/home/report-center-poster.webp", video: "/videos/home/report-center.mp4",
-    background: "#fff", fit: "cover", original: true,
-    alt: { en: "Reviewing a report in the admin Report Center", ko: "어드민 신고 센터에서 신고를 검토하는 화면" },
-  },
-  homeGallery1: {
-    src: "/images/home/gallery-1.webp", background: "#fff", fit: "cover", original: true,
-    alt: { en: "Warm-up chat with the AI tutor and grammar feedback", ko: "AI 튜터와의 워밍업 대화와 문법 피드백" },
-  },
-  homeGallery2: {
-    src: "/images/home/gallery-2.webp", background: "#fff", fit: "cover", original: true,
-    alt: { en: "Tutor dashboard with lessons and earnings", ko: "수업과 수익을 보여주는 튜터 대시보드" },
-  },
-  homeGallery3: {
-    src: "/images/home/gallery-3.webp", background: "#fff", fit: "cover", original: true,
-    alt: { en: "Weekly booking calendar", ko: "주간 예약 캘린더" },
-  },
-  homeGallery4: {
-    src: "/images/home/gallery-4.webp", background: "#fafafa", fit: "cover", original: true,
-    alt: { en: "Restaurant website shown on a laptop, tablet and phone", ko: "노트북, 태블릿, 휴대폰에 띄운 레스토랑 웹사이트" },
-  },
   homeAdmin: {
     src: "/images/home/admin-dashboard.webp", background: "#d6a44a", fit: square, original: true,
     alt: { en: "Report detail screen of the admin dashboard", ko: "어드민 대시보드의 신고 상세 화면" },

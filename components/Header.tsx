@@ -7,7 +7,7 @@ import styles from "./Header.module.css";
 export function Header({ lang, nav }: { lang: Lang; nav: Dictionary["nav"] }) {
   const items = [
     { label: nav.about, href: siteLinks.about },
-    { label: nav.cv, href: siteLinks.cv },
+    { label: nav.cv, href: siteLinks.cv[lang] },
     { label: nav.contact, href: siteLinks.contact },
   ];
   return (

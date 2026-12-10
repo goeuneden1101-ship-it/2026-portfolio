@@ -47,7 +47,7 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      before: "A Product Designer for ", accent: "AI-powered", after: " apps",
+      before: "Product Designer for ", accent: "AI-powered", after: " apps",
       line2: "and the internal tools behind them",
     },
     intro:
@@ -63,18 +63,18 @@ export const en: Dictionary = {
         media: "homeAdmin",
       },
       {
-        slug: null, locked: "bean-system", badge: "🔒 Need Password", company: "Hilokal", title: "From lessons to payouts, in one place",
-        summary:
-          "Designed the tutor dashboard that connects lessons, earnings, balance and withdrawals, so tutors could see exactly what they'd earned and how to get paid.",
-        meta: cardMeta("Lead Product Designer", "Research, Strategy, UI/UX Design", "Tutor dashboard · Web", "Edu-tech"),
-        media: "homeBean",
-      },
-      {
         slug: "ai-onboarding", badge: "❤️ See More", company: "Hilokal", title: "Getting nervous beginners into their first AI-voice room",
         summary:
           "Redesigned onboarding around AI speaking practice and fixed a sign-up flow that was losing user data — raising completion from 45% to 88%.",
         meta: cardMeta("Lead Product Designer", "Research, UI/UX Design", "Mobile app", "Edu-tech, B2C"),
         media: "homeOnboarding",
+      },
+      {
+        slug: null, locked: "bean-system", badge: "🔒 Need Password", company: "Hilokal", title: "From lessons to payouts, in one place",
+        summary:
+          "Designed the tutor dashboard that connects lessons, earnings, balance and withdrawals, so tutors could see exactly what they'd earned and how to get paid.",
+        meta: cardMeta("Lead Product Designer", "Research, Strategy, UI/UX Design", "Tutor dashboard · Web", "Edu-tech"),
+        media: "homeBean",
       },
       {
         slug: null, badge: "⏳ Upcoming", company: "LMC", title: "Web designs for Clients in London",
