@@ -51,9 +51,11 @@ export function ProjectCard({ card, lang, priority }: { card: Card; lang: Lang; 
       </LockedCard>
     );
   }
+  // Cards with a badge show it as a pill by the pointer, so the custom cursor shrinks to its dot
+  const cursor = card.badge ? "pill" : undefined;
   return card.slug ? (
-    <Link href={`/${lang}/work/${card.slug}`} className={styles.card}>{body}</Link>
+    <Link href={`/${lang}/work/${card.slug}`} className={styles.card} data-cursor={cursor}>{body}</Link>
   ) : (
-    <article className={styles.card}>{body}</article>
+    <article className={styles.card} data-cursor={cursor}>{body}</article>
   );
 }

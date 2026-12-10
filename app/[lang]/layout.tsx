@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../tokens.css";
 import "../globals.css";
 import { fontVariables } from "../fonts";
+import { Cursor } from "@/components/Cursor";
 import { Header } from "@/components/Header";
 import { dictionaries } from "@/content";
 import { isLang, languages } from "@/content/types";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children, params }: Props) {
       <body>
         <Header lang={lang} nav={dictionaries[lang].nav} />
         {children}
+        <Cursor />
       </body>
     </html>
   );

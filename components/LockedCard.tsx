@@ -49,7 +49,7 @@ export function LockedCard({ slug, lang, copy, title, className, children }: Pro
   return (
     <>
       <article
-        className={`${className} ${styles.card}`} role="button" tabIndex={0} aria-haspopup="dialog"
+        className={`${className} ${styles.card}`} data-cursor="pill" role="button" tabIndex={0} aria-haspopup="dialog"
         aria-label={`${title}, ${copy.label}`}
         onClick={open}
         onKeyDown={(event) => {

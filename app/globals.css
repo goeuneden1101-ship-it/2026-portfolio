@@ -16,3 +16,11 @@ strong { font-weight: 700; }
 
 .container { width: min(1000px, 100% - 48px); margin-inline: auto; }
 .pre-line { white-space: pre-line; }
+
+/* With the custom cursor on (components/Cursor), hide the system one, except where it helps:
+   text fields, video controls and the password dialog */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor :is(input, textarea, select) { cursor: text !important; }
+html.has-custom-cursor :is(dialog, video[controls]) { cursor: auto !important; }
+html.has-custom-cursor dialog :is(button, a) { cursor: pointer !important; }
+html.has-custom-cursor dialog input { cursor: text !important; }
