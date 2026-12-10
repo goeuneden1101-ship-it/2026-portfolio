@@ -7,6 +7,7 @@ import "../globals.css";
 import { fontVariables } from "../fonts";
 import { Cursor } from "@/components/Cursor";
 import { Header } from "@/components/Header";
+import { ThemeKeeper } from "@/components/ThemeKeeper";
 import { dictionaries } from "@/content";
 import { isLang, languages } from "@/content/types";
 
@@ -41,6 +42,7 @@ export default async function RootLayout({ children, params }: Props) {
         <Header lang={lang} nav={dictionaries[lang].nav} />
         {children}
         <Cursor />
+        <ThemeKeeper />
       </body>
     </html>
   );
