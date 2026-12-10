@@ -41,7 +41,9 @@ const define = <T extends Record<string, Media>>(media: T): Record<keyof T, Medi
 
 export const media = define({
   homeAdmin: {
-    src: "/images/home/admin-dashboard.webp", background: "#d6a44a", fit: square, original: true,
+    // Figma 11:1121: light blue frame, the screen centred
+    src: "/images/home/admin-dashboard.webp", background: "#ccd7f5", original: true,
+    fit: { left: 12.26, top: 6.3, width: 75.49, height: 87.41 },
     alt: { en: "Report detail screen of the admin dashboard", ko: "어드민 대시보드의 신고 상세 화면" },
   },
   homeBean: {
