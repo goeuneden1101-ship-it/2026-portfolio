@@ -10,8 +10,17 @@ const List = ({ items }: { items: string[] }) => (
   </ul>
 );
 
-/** In a paragraph, lines that start with "- " become a list under its first line */
+/** In a paragraph, lines that start with "- " become a list under its first line.
+ *  A paragraph that starts with "> " is a small note (Figma: 12px), its lines kept as written. */
 function Paragraph({ text }: { text: string }) {
+  if (text.startsWith("> ")) {
+    const lines = text.slice(2).split("\n");
+    return (
+      <p className={styles.note}>
+        {lines.map((line, i) => <span key={i}>{i > 0 && <br />}{inline(line)}</span>)}
+      </p>
+    );
+  }
   const [lead, ...rest] = text.split("\n");
   if (!rest.length || !rest.every((line) => line.startsWith("- "))) return <p>{inline(text)}</p>;
   return (

@@ -2,3 +2,6 @@
 .list li { margin-inline-start: 24px; }
 /* Figma separates paragraphs with one empty line of body text */
 .paragraphs { display: flex; flex-direction: column; gap: 1lh; }
+/* Figma: notes in 12px body text, the heading in bold */
+.note { font-size: 12px; letter-spacing: -0.02em; line-height: 1.38; }
+.note strong { font-weight: 700; }

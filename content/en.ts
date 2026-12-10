@@ -148,7 +148,7 @@ export const en: Dictionary = {
             {
               type: "horizontal", title: "1-1. Report list and user summary card", media: "adminSummary",
               body:
-                "I put a summary card for the selected user above the report list. Activity numbers sit below the basic details, and the counts of blocks, reports and kicks are highlighted in red, so risk signals stand out without opening another screen.\n\n**GPT Demo — a staging experiment** TS in the table is the trust score, a value that combines signals such as report, block and kick counts, suspicious IPs, harmful messages and transcripts of voice conversations. GPT Demo used this score and the chat history to recommend whether a warning, a restriction or a block fitted best. It was only tested on staging and never released. AI only organises the evidence; the final decision is always the admin's.",
+                "I put a summary card for the selected user above the report list. Activity numbers sit below the basic details, and the counts of blocks, reports and kicks are highlighted in red, so risk signals stand out without opening another screen.\n\n> ***GPT Demo — a staging experiment**\nTS in the table is the trust score, a value that combines signals such as report, block and kick counts, suspicious IPs, harmful messages and transcripts of voice conversations. GPT Demo used this score and the chat history to recommend whether a warning, a restriction or a block fitted best. It was only tested on staging and never released. AI only organises the evidence; the final decision is always the admin's.",
             },
             {
               type: "horizontal", title: "1-2. Expanding the list of reporters", media: "adminReporters",
