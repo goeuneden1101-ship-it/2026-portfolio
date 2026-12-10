@@ -4,6 +4,8 @@
 .hero { aspect-ratio: 1000 / 600; }
 .wide { aspect-ratio: 1000 / 480; }
 .square { aspect-ratio: 1; }
+/* Figma ProjectBlock/Horizontal: a 480 × 410 frame with a faint outline */
+.short { aspect-ratio: 480 / 410; }
 .card { aspect-ratio: 455.5 / 413; }
 /* Takes the size of its container, e.g. a grid cell */
 .fill { height: 100%; }

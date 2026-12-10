@@ -118,7 +118,7 @@ export function ProjectBlock({ block, lang }: { block: Block; lang: Lang }) {
             <h3 className={styles.subheading}>{block.title}</h3>
             <RichText copy={block.body} />
           </div>
-          <MediaFrame id={block.media} lang={lang} shape="square" />
+          <MediaFrame id={block.media} lang={lang} shape="short" />
         </section>
       );
     case "vertical":
