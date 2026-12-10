@@ -17,7 +17,8 @@ const GLOW_EASE = 0.12;
 /** Soft start and end, so there is no visible edge where the effect stops */
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-type Letter = { el: HTMLSpanElement; cx: number; cy: number; weight: number; target: number };
+/** `shown` is the weight last written to the page, so unchanged letters cost nothing */
+type Letter = { el: HTMLSpanElement; cx: number; cy: number; weight: number; target: number; shown: number };
 
 /** Splits a run of text into words (kept whole when lines wrap) of single letters */
 function Letters({ text }: { text: string }) {
@@ -44,8 +45,11 @@ export function HeroTitle({ hero, className }: { hero: Dictionary["home"]["hero"
     if (!title || !matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
     const letters: Letter[] = [...title.querySelectorAll<HTMLSpanElement>("[data-letter]")].map((el) => ({
-      el, cx: 0, cy: 0, weight: REST, target: REST,
+      el, cx: 0, cy: 0, weight: REST, target: REST, shown: REST,
     }));
+    // The title's box in page coordinates, measured with the letters (never while the mouse moves)
+    const area = { left: 0, top: 0, right: 0, bottom: 0 };
+    let aimed = true;
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     // Colour: a radial gradient clipped to the letters, centred near the pointer (see .glow in CSS)
@@ -54,6 +58,9 @@ export function HeroTitle({ hero, className }: { hero: Dictionary["home"]["hero"
 
     // Letter centres in page coordinates, so scrolling needs no re-measure
     const measure = () => {
+      const box = title.getBoundingClientRect();
+      area.left = box.left + scrollX; area.right = box.right + scrollX;
+      area.top = box.top + scrollY; area.bottom = box.bottom + scrollY;
       for (const letter of letters) {
         const box = letter.el.getBoundingClientRect();
         letter.cx = box.left + box.width / 2 + scrollX;
@@ -62,12 +69,11 @@ export function HeroTitle({ hero, className }: { hero: Dictionary["home"]["hero"
     };
     const aimGlow = () => {
       if (!pointer) { glow.target = 0; return; }
-      const box = title.getBoundingClientRect();
-      glow.tx = pointer.x - (box.left + scrollX);
-      glow.ty = pointer.y - (box.top + scrollY);
+      glow.tx = pointer.x - area.left;
+      glow.ty = pointer.y - area.top;
       // Fades in as the pointer nears the title, out as it leaves
-      const dx = Math.max(box.left + scrollX - pointer.x, 0, pointer.x - (box.right + scrollX));
-      const dy = Math.max(box.top + scrollY - pointer.y, 0, pointer.y - (box.bottom + scrollY));
+      const dx = Math.max(area.left - pointer.x, 0, pointer.x - area.right);
+      const dy = Math.max(area.top - pointer.y, 0, pointer.y - area.bottom);
       const gap = Math.hypot(dx, dy);
       glow.target = gap >= RADIUS ? 0 : smooth(1 - gap / RADIUS);
       // Jump into place when appearing, so it does not slide in from the corner
@@ -82,29 +88,32 @@ export function HeroTitle({ hero, className }: { hero: Dictionary["home"]["hero"
       }
     };
     const tick = () => {
+      // Aim once per frame, however many mouse events arrived since the last one
+      if (!aimed) { aim(); aimed = true; }
       let moving = false;
       for (const letter of letters) {
         const next = letter.weight + (letter.target - letter.weight) * EASE;
-        if (Math.abs(letter.target - next) < 0.5) {
-          if (letter.weight !== letter.target) letter.el.style.fontWeight = String(Math.round(letter.target));
-          letter.weight = letter.target;
-          continue;
-        }
-        moving = true;
-        letter.weight = next;
-        letter.el.style.fontWeight = next.toFixed(1);
+        if (Math.abs(letter.target - next) < 0.5) letter.weight = letter.target;
+        else { letter.weight = next; moving = true; }
+        // Whole weights only: each change re-lays out the line, so skip changes too small to see
+        const shown = Math.round(letter.weight);
+        if (shown !== letter.shown) { letter.shown = shown; letter.el.style.fontWeight = String(shown); }
       }
       glow.x += (glow.tx - glow.x) * GLOW_EASE;
       glow.y += (glow.ty - glow.y) * GLOW_EASE;
       glow.strength += (glow.target - glow.strength) * GLOW_EASE;
       if (Math.abs(glow.target - glow.strength) > 0.002 || Math.abs(glow.tx - glow.x) + Math.abs(glow.ty - glow.y) > 0.5) moving = true;
       else glow.strength = glow.target;
-      title.style.setProperty("--glow-x", `${glow.x.toFixed(1)}px`);
-      title.style.setProperty("--glow-y", `${glow.y.toFixed(1)}px`);
-      title.style.setProperty("--glow-strength", glow.strength.toFixed(3));
+      const gx = `${glow.x.toFixed(1)}px`, gy = `${glow.y.toFixed(1)}px`, gs = glow.strength.toFixed(3);
+      if (gx !== lastGlow[0]) title.style.setProperty("--glow-x", gx);
+      if (gy !== lastGlow[1]) title.style.setProperty("--glow-y", gy);
+      if (gs !== lastGlow[2]) title.style.setProperty("--glow-strength", gs);
+      lastGlow = [gx, gy, gs];
       frame = moving ? requestAnimationFrame(tick) : 0;
     };
-    const wake = () => { aim(); if (!frame) frame = requestAnimationFrame(tick); };
+    let lastGlow = ["", "", ""];
+    // Mouse events only note the pointer; the work happens in the next frame
+    const wake = () => { aimed = false; if (!frame) frame = requestAnimationFrame(tick); };
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       pointer = { x: event.pageX, y: event.pageY };
