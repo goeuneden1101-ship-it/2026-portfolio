@@ -45,9 +45,10 @@ export const media = define({
     alt: { en: "Report detail screen of the admin dashboard", ko: "어드민 대시보드의 신고 상세 화면" },
   },
   homeBean: {
-    src: "/images/home/bean-system.webp", background: "#575aff", original: true,
-    fit: { left: 7.79, top: 19.13, width: 84.41, height: 61.74 },
-    alt: { en: "Tutor dashboard with lessons and earnings", ko: "수업과 수익을 보여주는 튜터 대시보드" },
+    // Figma 11:1130: a photo of a tutor, placed larger than the frame and cropped by it
+    src: "/images/home/bean-system.webp", background: "#bed9be", original: true,
+    fit: { left: -21.61, top: -10.07, width: 121.62, height: 110.07 },
+    alt: { en: "A tutor smiling at her laptop", ko: "노트북을 보며 웃고 있는 튜터" },
   },
   homeOnboarding: {
     src: "/images/home/ai-onboarding.jpg", background: "transparent", fit: "cover", original: true,
