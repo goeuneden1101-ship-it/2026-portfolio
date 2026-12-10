@@ -51,7 +51,7 @@ export const en: Dictionary = {
       line2: "and the internal tools behind them",
     },
     intro:
-      "3 years designing AI voice app and admin tools, and recently visual web design at agency LMC in London",
+      "Product designer working across consumer apps, internal tools and the web: from an AI voice language-learning app and its admin systems to client websites at a London design agency.",
     password: { label: "Password", placeholder: "Type password..", submit: "Open", close: "Close", wrong: "Wrong password. Try again." },
     timeLabel: "Seoul and London time: pick one to switch to light or dark mode for its time of day",
     cards: [

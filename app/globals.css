@@ -21,6 +21,7 @@ strong { font-weight: 700; }
    text fields, video controls and the password dialog */
 html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor :is(input, textarea, select) { cursor: text !important; }
-html.has-custom-cursor :is(dialog, video[controls]) { cursor: auto !important; }
-html.has-custom-cursor dialog :is(button, a) { cursor: pointer !important; }
+html.has-custom-cursor dialog, html.has-custom-cursor dialog *, html.has-custom-cursor video[controls] { cursor: auto !important; }
+/* Includes the icons inside the buttons, which would otherwise match the rule that hides the cursor */
+html.has-custom-cursor dialog button, html.has-custom-cursor dialog button *, html.has-custom-cursor dialog a, html.has-custom-cursor dialog a * { cursor: pointer !important; }
 html.has-custom-cursor dialog input { cursor: text !important; }
